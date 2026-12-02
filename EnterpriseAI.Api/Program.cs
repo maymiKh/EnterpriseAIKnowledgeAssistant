@@ -1,9 +1,11 @@
 
 using EnterpriseAI.Api.Configuration;
 using EnterpriseAI.Api.Contracts;
+using EnterpriseAI.Api.Data;
 using EnterpriseAI.Api.Exercises;
 using EnterpriseAI.Api.Infrastructure;
 using EnterpriseAI.Api.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using OllamaSharp;
 using System.ComponentModel.DataAnnotations;
@@ -54,6 +56,12 @@ builder.Services
         options => options.RequestTimeoutSeconds > 0,
         "AI request timeout must be greater than zero.")
     .ValidateOnStart();
+
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
